@@ -1,4 +1,5 @@
-const API_BASE = '/api/v1';
+const API_ROOT = (import.meta.env.VITE_API_BASE || '').replace(/\/+$/, '');
+const API_BASE = `${API_ROOT}/api/v1`;
 
 export function getStoredToken(): string | null {
   return typeof localStorage !== 'undefined' ? localStorage.getItem('nira_access_token') : null;

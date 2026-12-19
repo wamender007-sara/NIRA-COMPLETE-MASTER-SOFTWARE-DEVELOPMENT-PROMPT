@@ -1,0 +1,60 @@
+databases:
+  - name: nira-postgres
+    plan: free
+    databaseName: nira
+    user: nira
+
+services:
+  - type: keyvalue
+    name: nira-redis
+    plan: free
+    ipAllowList: []
+
+  - type: web
+    name: nira-backend
+    runtime: docker
+    dockerfilePath: ./infra/Dockerfile.backend
+    dockerContext: ./backend
+    healthCheckPath: /health
+    envVars:
+      - key: NIRA_EDITION
+        value: cloud
+      - key: DATABASE_URL
+        fromDatabase:
+          name: nira-postgres
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: nira-redis
+          property: connectionString
+      - key: CELERY_BROKER_URL
+        fromService:
+          type: keyvalue
+          name: nira-redis
+          property: connectionString
+      - key: CELERY_RESULT_BACKEND
+        fromService:
+          type: keyvalue
+          name: nira-redis
+          property: connectionString
+      - key: STORAGE_BACKEND
+        value: s3
+      - key: S3_BUCKET
+        value: nira-documents
+      - key: S3_REGION
+        value: auto
+      - key: S3_ENDPOINT_URL
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false

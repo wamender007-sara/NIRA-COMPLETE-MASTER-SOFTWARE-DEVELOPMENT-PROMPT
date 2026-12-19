@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  --nira-bg-light: #f8fafc;
+  --nira-bg-dark: #090d16;
+  --nira-surface-light: #ffffff;
+  --nira-surface-dark: #111827;
+  --nira-surface-2-light: #f1f5f9;
+  --nira-surface-2-dark: #1a2234;
+  --nira-border-light: #e2e8f0;
+  --nira-border-dark: #1f2937;
+  --nira-text-light: #0f172a;
+  --nira-text-dark: #f1f5f9;
+  --nira-muted-light: #475569;
+  --nira-muted-dark: #94a3b8;
+  --nira-accent-light: #4f46e5;
+  --nira-accent-dark: #818cf8;
+
+  --bg: light-dark(var(--nira-bg-light), var(--nira-bg-dark));
+  --surface: light-dark(var(--nira-surface-light), var(--nira-surface-dark));
+  --surface-2: light-dark(var(--nira-surface-2-light), var(--nira-surface-2-dark));
+  --border: light-dark(var(--nira-border-light), var(--nira-border-dark));
+  --text: light-dark(var(--nira-text-light), var(--nira-text-dark));
+  --muted: light-dark(var(--nira-muted-light), var(--nira-muted-dark));
+  --accent: light-dark(var(--nira-accent-light), var(--nira-accent-dark));
+
+  --scrollbar-track: light-dark(#e2e8f0, #111827);
+  --scrollbar-thumb: light-dark(#94a3b8, #334155);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  accent-color: var(--accent);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Native <dialog> modal scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  padding: 0;
+  max-width: min(92vw, 680px);
+  width: 100%;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.45);
+}
+
+dialog::backdrop {
+  background: rgb(2 6 23 / 0.65);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Accessible sticky responsive tables */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(520px, 75vh);
+  container-type: inline-size;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.table-wrapper table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table-wrapper thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--surface-2);
+}
+
+/* TipTap editor canvas */
+.ProseMirror {
+  outline: none;
+  min-height: 360px;
+}
+
+.ProseMirror h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.ProseMirror h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.ProseMirror p {
+  margin-bottom: 0.65rem;
+  line-height: 1.65;
+}
+
+.ProseMirror ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.ProseMirror ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.ProseMirror blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1rem;
+  color: var(--muted);
+  font-style: italic;
+}
